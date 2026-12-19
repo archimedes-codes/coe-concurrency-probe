@@ -7,7 +7,7 @@ on:
         type: boolean
         default: false
 concurrency:
-  group: ${{ inputs.advisory && 'ci-advisory-' || 'ci-' }}${{ github.ref }}-${{ github.event_name }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' && !inputs.advisory }}
 jobs:
   called:
