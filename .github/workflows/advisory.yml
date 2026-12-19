@@ -1,0 +1,11 @@
+name: Advisory
+on:
+  pull_request:
+concurrency:
+  group: advisory-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  call:
+    uses: ./.github/workflows/called.yml
+    with:
+      advisory: true

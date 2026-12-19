@@ -1,0 +1,16 @@
+name: Called CI
+on:
+  workflow_call:
+    inputs:
+      advisory:
+        required: false
+        type: boolean
+        default: false
+concurrency:
+  group: ${{ inputs.advisory && 'ci-advisory-' || 'ci-' }}${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && !inputs.advisory }}
+jobs:
+  called:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "called advisory=${{ inputs.advisory }}"; sleep 20

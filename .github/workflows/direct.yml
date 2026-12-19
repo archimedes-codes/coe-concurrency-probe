@@ -1,0 +1,11 @@
+name: Direct CI
+on:
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  direct:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo direct; sleep 20
